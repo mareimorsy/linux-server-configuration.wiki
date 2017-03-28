@@ -8,3 +8,29 @@ ssh ubuntu@54.187.22.85 -p 2200 -i linuxCourse.pem
 ```
 ## The complete URL to item catalog app.
 http://ec2-54-187-22-85.us-west-2.compute.amazonaws.com/
+
+## Add grader user
+```
+sudo adduser grader
+sudo touch /etc/sudoers.d/grader
+sudo nano /etc/sudoers.d/grader
+```
+paste `grader ALL=(ALL) NOPASSWD: ALL`
+
+## set SSH authentication
+```
+su - grader
+mkdir .ssh
+touch .ssh/authorized_keys
+nano .ssh/authorized_keys
+```
+paste the public key which has genereted locally using `sshkeygen`
+```
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCXDw0BqYM9T1/pI2/+lHXSe+TMq0Pm49DLfFmFgF32gBU84TbGPMyhhw+czkTp8qA+dOVmtP3zof4c6u+QcGOEd5PRnAkVNzf0vWiWbM+q61G4PCX0BZI0Bi/Va0sfs/vhm5NIHML8dOKhSItEnMf1UN+LBOfPzDd8sEVeptqxDzMgfle5+Nba4cd79unzhJGO0NRz8ekRem8ZGPBqnzzx4CY5qg4S+Wh7/FOjcfXjMjsCN4zVsflWxbEp0FgV/jv8Tx3pfZArOK7/oDonpFIlXb1fdqebqQwAjUv/zBLL/A1+GeLRsqMCavalYKrG8P+ammGSx+WpE58NfeGH3f4/ Marei@DESKTOP-SO6389O
+```
+Modify the permissions
+```
+chmod 700 .ssh
+chmod 644 .ssh/authorized_keys
+```
+restart SSH using `service ssh restart`
