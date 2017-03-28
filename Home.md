@@ -51,9 +51,36 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 ## Configure the Uncomplicated Firewall (UFW)
+```
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 2200/tcp
 sudo ufw allow www
 sudo ufw allow ntp
 sudo ufw enable
+```
+## Install git
+```
+sudo apt-get install git
+```
+## Install PIP
+```
+sudo apt-get install python-pip
+```
+## Install the following python packages
+```
+pip install Flask
+pip install SQLAlchemy
+pip install --upgrade oauth2client
+pip install requests
+```
+## Clone Item catalog project
+```
+git clone https://github.com/mareimorsy/udacity-nanodegree-item-catalog.git
+cd udacity-nanodegree-item-catalog/
+```
+Edit Authorized JavaScript origins
+## Run a Python script in the background even after I logout SSH
+```
+sudo nohup python app.py
+```
