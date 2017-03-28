@@ -33,4 +33,27 @@ Modify the permissions
 chmod 700 .ssh
 chmod 644 .ssh/authorized_keys
 ```
-restart SSH using `service ssh restart`
+## Change the SSH port from 22 to 2200
+```
+sudo nano /etc/ssh/sshd_config
+```
+Restart SSH
+```
+service ssh restart
+```
+Now you can login using
+```
+ssh grader@54.187.22.85 -p 2200 -i graderKey.pem
+```
+## Update system packages
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+## Configure the Uncomplicated Firewall (UFW)
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 2200/tcp
+sudo ufw allow www
+sudo ufw allow ntp
+sudo ufw enable
